@@ -1,28 +1,68 @@
 (() => {
   'use strict';
   const groups = window.KITCHEN_MENU, shared = window.PorukamCart, byId = shared.byId, $ = s => document.querySelector(s);
-  let cart = shared.read(), active = 0;
+  let cart = shared.read(), active = -1, menuGroups = [], scrollFrame = 0;
+  const navigation = $('.navigation'), categories = $('#categories');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const money = value => value.toLocaleString('ru-RU') + ' ₽';
   const esc = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const normalized = value => value.toLocaleLowerCase('ru').replace(/ё/g, 'е');
+  categories.innerHTML = groups.map((group, index) => `<button type="button" data-category="${index}" aria-controls="category-${index}" aria-pressed="false">${esc(group.title)}</button>`).join('');
+  function setActive(index) {
+    if (active === index) return;
+    active = index;
+    for (const button of categories.querySelectorAll('[data-category]')) {
+      const current = Number(button.dataset.category) === index;
+      button.setAttribute('aria-pressed', String(current));
+      if (current) button.setAttribute('aria-current', 'location');
+      else button.removeAttribute('aria-current');
+    }
+    const button = categories.querySelector(`[data-category="${index}"]`);
+    if (!button) return;
+    const buttonRect = button.getBoundingClientRect(), navRect = categories.getBoundingClientRect();
+    const left = buttonRect.left < navRect.left + 8 ? buttonRect.left - navRect.left - 8
+      : buttonRect.right > navRect.right - 8 ? buttonRect.right - navRect.right + 8 : 0;
+    if (left) categories.scrollBy({left, behavior:reducedMotion.matches ? 'auto' : 'smooth'});
+  }
+  function syncActive() {
+    scrollFrame = 0;
+    if ($('#search').value.trim() || !menuGroups.length) { setActive(-1); return; }
+    const edge = navigation.getBoundingClientRect().bottom + 24;
+    let current = menuGroups[0];
+    for (const group of menuGroups) {
+      if (group.getBoundingClientRect().top > edge) break;
+      current = group;
+    }
+    if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) current = menuGroups[menuGroups.length - 1];
+    setActive(Number(current.dataset.menuCategory));
+  }
+  function scheduleActive() {
+    if (!scrollFrame) scrollFrame = requestAnimationFrame(syncActive);
+  }
+  function measureNavigation() {
+    document.documentElement.style.setProperty('--menu-scroll-offset', `${navigation.offsetHeight + 20}px`);
+    scheduleActive();
+  }
   function renderMenu() {
     const query = normalized($('#search').value.trim());
-    $('#categories').innerHTML = groups.map((group, index) => `<button type="button" data-category="${index}" aria-pressed="${!query && index === active}">${esc(group.title)}</button>`).join('');
     let result = '';
     for (const [gi, group] of groups.entries()) {
-      if (!query && gi !== active) continue;
+      let groupContent = '';
       for (const [si, section] of group.sections.entries()) {
-        const items = section.items.filter(item => !query || normalized([item.name, item.description, section.title, ...item.variants.map(v => v.volume)].join(' ')).includes(query));
+        const items = section.items.filter(item => !query || normalized([item.name, item.description, group.title, section.title, ...item.variants.map(v => v.volume)].join(' ')).includes(query));
         if (!items.length) continue;
-        result += `<section aria-labelledby="section-${gi}-${si}"><div class="section-heading"><h2 id="section-${gi}-${si}">${esc(section.title)}</h2><span>${items.length}</span></div>${section.photo ? `<img class="section-photo" src="${esc(section.photo)}" alt="${esc(section.title)} — общая подача" width="960" height="640" loading="lazy" decoding="async">` : ''}<div class="grid">`;
-        result += items.map(item => {
+        groupContent += `<section aria-labelledby="section-${gi}-${si}"><div class="section-heading"><h2 id="section-${gi}-${si}">${esc(section.title)}</h2><span>${items.length}</span></div>${section.photo ? `<img class="section-photo" src="${esc(section.photo)}" alt="${esc(section.title)} — общая подача" width="960" height="640" loading="lazy" decoding="async">` : ''}<div class="grid">`;
+        groupContent += items.map(item => {
           const variant = item.variants[0], selectId = 'choice-' + variant.id;
           const choice = item.variants.length > 1 ? `<label class="portion" for="${esc(selectId)}">Выберите вариант<select id="${esc(selectId)}">${item.variants.map(v => `<option value="${esc(v.id)}">${esc(v.volume)} · ${money(v.price)}</option>`).join('')}</select></label>` : `<span class="portion-weight">${esc(variant.volume)}</span>`;
           return `<article class="dish" data-detail="${esc(variant.id)}">${item.photo ? `<div class="dish-photo"><img src="${esc(item.photo)}" alt="${esc(item.name)}" loading="lazy" decoding="async" width="960" height="640"></div>` : ''}<h3><button type="button" class="detail-open" aria-haspopup="dialog">${esc(item.name)}</button></h3>${item.description ? `<p class="description">${esc(item.description)}</p>` : ''}<div class="dish-choice">${choice}<button type="button" class="add-dish" data-add="${esc(variant.id)}" aria-label="Добавить ${esc(item.name)}, ${esc(variant.volume)}, ${variant.price} рублей"><span>Добавить</span><strong>${money(variant.price)}</strong><span class="plus" aria-hidden="true">+</span></button></div></article>`;
         }).join('') + '</div></section>';
       }
+      if (groupContent) result += `<div class="menu-group" id="category-${gi}" data-menu-category="${gi}">${groupContent}</div>`;
     }
     $('#menu').innerHTML = result || '<p class="empty-search" role="status">Ничего не нашли. Попробуйте другое название.</p>';
+    menuGroups = Array.from($('#menu').querySelectorAll('[data-menu-category]'));
+    syncActive();
   }
   function totals() {
     return Object.entries(cart).reduce((total, [id, count]) => ({count:total.count + count, sum:total.sum + count * byId.get(id).price}), {count:0, sum:0});
@@ -41,11 +81,25 @@
   }
   $('#categories').addEventListener('click', event => {
     const button = event.target.closest('[data-category]'); if (!button) return;
-    active = Number(button.dataset.category); $('#search').value = ''; renderMenu();
-    $(`#categories [data-category="${active}"]`).focus({preventScroll:true});
-    $('.navigation').scrollIntoView({block:'start'});
+    const index = Number(button.dataset.category);
+    if ($('#search').value) { $('#search').value = ''; renderMenu(); }
+    measureNavigation();
+    setActive(index);
+    button.focus({preventScroll:true});
+    $(`#category-${index}`).scrollIntoView({block:'start', behavior:reducedMotion.matches ? 'auto' : 'smooth'});
   });
-  $('#search').addEventListener('input', renderMenu);
+  $('#search').addEventListener('input', () => {
+    const wasSticky = navigation.getBoundingClientRect().top <= 0;
+    renderMenu();
+    if (wasSticky) navigation.scrollIntoView({block:'start'});
+    scheduleActive();
+  });
+  window.addEventListener('scroll', scheduleActive, {passive:true});
+  window.addEventListener('resize', measureNavigation);
+  if ('ResizeObserver' in window) {
+    new ResizeObserver(measureNavigation).observe(navigation);
+    new ResizeObserver(scheduleActive).observe($('#menu'));
+  }
   $('#menu').addEventListener('change', event => {
     if (!event.target.matches('select')) return;
     const item = byId.get(event.target.value), button = event.target.closest('.dish').querySelector('[data-add]');
@@ -81,6 +135,7 @@
   $('#edit-cart').addEventListener('click', () => { mode(false); $('#show-waiter').focus(); });
   $('#clear-cart').addEventListener('click', () => { if (confirm('Убрать все блюда и напитки из корзины?')) { cart = shared.clear(); renderCart(); } });
   shared.subscribe(saved => { cart = saved; renderCart(); });
-  renderMenu(); update();
+  measureNavigation(); renderMenu(); update();
 })();
+
 

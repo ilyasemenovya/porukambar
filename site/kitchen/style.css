@@ -15,3 +15,10 @@ nav button.category-highlight{background:var(--orange);border-color:var(--orange
 .dish-photo{width:100%;aspect-ratio:3/2;background:#30251f;overflow:hidden;border-radius:5px;margin-bottom:8px}
 .dish-photo img{display:block;width:100%;height:100%;object-fit:contain}
 .section-photo{display:block;width:100%;max-width:640px;height:auto;aspect-ratio:3/2;object-fit:contain;border-radius:5px;margin:0 0 24px;background:#30251f}
+
+/* All kitchen categories form one continuous menu. */
+.menu-group{display:flow-root;scroll-margin-top:var(--menu-scroll-offset,180px)}
+.menu-group>.section-heading,.menu-group>section:first-child>.section-heading{margin-top:0}
+.menu-group{margin-top:38px}
+#categories{overscroll-behavior-x:contain}
+
