@@ -123,3 +123,29 @@
     transform-origin: top left;
   }
 }
+
+.redesign.home .scroll-hand {
+  width: 20.5%;
+}
+
+.redesign.home .scroll-hand-top {
+  top: 8px;
+}
+
+.redesign.home .scroll-hand-bottom {
+  bottom: 8px;
+}
+
+@media (max-width: 600px) {
+  .redesign.home .scroll-hand {
+    width: 28%;
+  }
+
+  .redesign.home .scroll-hand-top {
+    top: 7%;
+  }
+
+  .redesign.home .scroll-hand-bottom {
+    bottom: 5%;
+  }
+}

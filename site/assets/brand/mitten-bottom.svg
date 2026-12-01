@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+  <defs>
+    <linearGradient id="felt" x1="0" x2="1" y1="0" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#ba3838"/>
+      <stop offset="1" stop-color="#8e262d"/>
+    </linearGradient>
+  </defs>
+  <g transform="rotate(54 120 120)" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M92 181C86 160 60 146 46 126 36 113 31 98 37 87 41 79 50 76 57 81 70 87 76 100 87 111 82 90 82 62 91 43 101 24 118 16 138 18 164 19 183 38 192 61 207 104 192 148 175 184Z"
+          fill="url(#felt)" stroke="#f3e7d2" stroke-width="4"/>
+    <path d="M170 35C194 66 199 114 176 169L159 171C179 128 186 78 170 35Z" fill="#6d2028" opacity=".46"/>
+    <path d="M46 92C43 111 61 132 82 147M96 99C92 79 95 59 104 44 111 32 125 27 140 28"
+          fill="none" stroke="#f4a38b" stroke-width="2.1" stroke-dasharray="2 6" opacity=".86"/>
+    <path d="M98 155C119 148 146 150 178 156" fill="none" stroke="#f1c6a9" stroke-width="2" opacity=".55"/>
+    <g transform="translate(137 105)" stroke="#f3e7d2" fill="none" stroke-width="2.9">
+      <path d="M0-29V29M-25.1-14.5 25.1 14.5M-25.1 14.5 25.1-14.5"/>
+      <path d="m-6-23 6 6 6-6m-12 46 6-6 6 6m-28-39 8 2-2-8m40 38-8-2 2 8m-38-4 2-8-8 2m46-8-2 8 8-2"/>
+      <circle r="4.3" fill="#f3e7d2" stroke="none"/>
+    </g>
+    <path d="M87 176Q88 169 95 169L174 169Q182 169 185 178L191 203Q194 213 183 215L92 216Q80 216 81 205Z"
+          fill="#f2e7d4" stroke="#f3e7d2" stroke-width="3"/>
+    <path d="M87 199Q124 206 185 197L188 205Q190 211 183 212L93 213Q85 213 85 207Z" fill="#d7bfaa"/>
+    <path d="m101 177-3 15m17-16-2 17m16-17-1 17m15-17 1 17m14-17 2 16m12-16 4 15"
+          fill="none" stroke="#b48b7c" opacity=".62" stroke-width="2"/>
+  </g>
+</svg>
