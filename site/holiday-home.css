@@ -1,0 +1,125 @@
+.redesign.home .home-holiday-stars {
+  position: absolute;
+  top: clamp(18px, 3.2vw, 46px);
+  left: clamp(18px, 5vw, 78px);
+  width: 46px;
+  height: 46px;
+  color: #eae3d3;
+  opacity: .8;
+  pointer-events: none;
+}
+
+.redesign.home .home-holiday-stars::before,
+.redesign.home .home-holiday-stars::after {
+  position: absolute;
+  background: currentColor;
+  clip-path: polygon(50% 0, 62.5% 37.5%, 100% 50%, 62.5% 62.5%, 50% 100%, 37.5% 62.5%, 0 50%, 37.5% 37.5%);
+  content: '';
+}
+
+.redesign.home .home-holiday-stars::before {
+  top: 0;
+  left: 0;
+  width: 27px;
+  height: 27px;
+}
+
+.redesign.home .home-holiday-stars::after {
+  right: 4px;
+  bottom: 3px;
+  width: 12px;
+  height: 12px;
+}
+
+.redesign.home .home-holiday {
+  padding: clamp(24px, 3vw, 42px) max(20px, calc((100% - 1150px) / 2));
+  border-bottom: 1px solid #2a2b2d42;
+  background-color: #eae3d3;
+  color: #2a2b2d;
+}
+
+.redesign.home .home-holiday-inner {
+  display: grid;
+  grid-template-areas: 'copy ornament link';
+  grid-template-columns: minmax(0, 1fr) clamp(90px, 14vw, 156px) auto;
+  align-items: center;
+  gap: clamp(18px, 3vw, 46px);
+}
+
+.redesign.home .home-holiday-copy {
+  grid-area: copy;
+  min-width: 0;
+  padding-left: 16px;
+  border-left: 3px solid #eb572a;
+}
+
+.redesign.home .home-holiday-copy h2 {
+  margin: 0 0 7px;
+  color: #2a2b2d;
+  font: 400 clamp(29px, 3.8vw, 48px)/1.07 'Russo One', sans-serif;
+}
+
+.redesign.home .home-holiday-copy p {
+  margin: 0;
+  color: #2a2b2d;
+  font: 400 16px/1.48 Montserrat, sans-serif;
+}
+
+.redesign.home .home-holiday-ornament {
+  grid-area: ornament;
+  display: block;
+  justify-self: end;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+}
+
+.redesign.home .home-holiday-link {
+  grid-area: link;
+  display: inline-flex;
+  justify-self: start;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  max-width: 100%;
+  padding: 10px 15px;
+  border: 1px solid #2a2b2d;
+  border-radius: 4px;
+  background-color: #2a2b2d;
+  color: #eae3d3;
+  font: 600 15px/1.3 Montserrat, sans-serif;
+  text-decoration: none;
+}
+
+.redesign.home .home-holiday-link:hover {
+  background-color: #eae3d3;
+  color: #2a2b2d;
+}
+
+.redesign.home .home-holiday-link:focus-visible {
+  outline: 2px solid #2a2b2d;
+  outline-offset: 4px;
+}
+
+@media (max-width: 740px) {
+  .redesign.home .home-holiday-inner {
+    grid-template-areas: 'copy ornament' 'link ornament';
+    grid-template-columns: minmax(0, 1fr) clamp(62px, 22vw, 112px);
+    gap: 14px 12px;
+  }
+
+  .redesign.home .home-holiday-copy {
+    padding-left: 10px;
+  }
+
+  .redesign.home .home-holiday-copy h2 {
+    font-size: clamp(27px, 6.6vw, 37px);
+  }
+
+  .redesign.home .home-holiday-stars {
+    top: 13px;
+    left: 16px;
+    transform: scale(.64);
+    transform-origin: top left;
+  }
+}

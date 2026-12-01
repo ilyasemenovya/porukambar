@@ -26,191 +26,433 @@
 
 /* December event schedule */
 .december-events {
-  --dec-cream: #eae3d3;
-  --dec-graphite: #2a2b2d;
-  --dec-orange: #eb572a;
-  --dec-rule: rgba(42, 43, 45, 0.26);
-  font-size: 16px;
+  --afisha-paper: #eae3d3;
+  --afisha-ink: #2a2b2d;
+  --afisha-orange: #ef5523;
+  --afisha-line: #2a2b2d36;
+  color: var(--afisha-ink);
+  font-family: Montserrat, sans-serif;
   line-height: 1.55;
 }
 
-.december-events .dec-hero {
+.dec-cover {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, .66fr);
   align-items: center;
-  gap: clamp(24px, 5vw, 72px);
+  gap: clamp(32px, 6vw, 100px);
+  margin: clamp(12px, 2.15vw, 32px) clamp(12px, 2.5vw, 40px) 0;
+  padding: clamp(38px, 4vw, 76px) clamp(40px, 5.85vw, 94px);
+  border-radius: 7px;
+  background: var(--afisha-ink);
+  color: var(--afisha-paper);
 }
 
-.december-events .dec-hero .dec-intro h1 {
-  margin: 0 0 16px;
-  font-size: clamp(36px, 5vw, 64px);
-  line-height: 1.05;
+.dec-cover::before {
+  position: absolute;
+  z-index: -1;
+  right: 24%;
+  bottom: -34%;
+  width: min(41vw, 660px);
+  aspect-ratio: 1;
+  background: url('assets/brand/hand-bottom-original-orange.svg') center / contain no-repeat;
+  opacity: .16;
+  pointer-events: none;
+  content: '';
 }
 
-.december-events .dec-poster {
-  display: grid;
-  justify-self: end;
-  width: min(100%, 440px);
-  gap: 10px;
-  color: var(--dec-graphite);
+.dec-cover::after {
+  position: absolute;
+  top: 0;
+  left: clamp(40px, 5.85vw, 94px);
+  width: 80px;
+  height: 5px;
+  background: var(--afisha-orange);
+  content: '';
 }
 
-.december-events .dec-poster img {
+.dec-ornaments {
+  position: absolute;
+  z-index: -1;
+  top: -8px;
+  right: 37%;
+  width: clamp(110px, 13vw, 190px);
+  aspect-ratio: 4 / 3;
+  background: url('assets/afisha/fir-ornaments.webp') center / contain no-repeat;
+  filter: invert(1) hue-rotate(180deg) sepia(.12);
+  opacity: .8;
+  pointer-events: none;
+}
+
+.dec-cover .dec-kicker {
+  margin: 0 0 18px;
+  color: var(--afisha-paper);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+.redesign .dec-cover h1 {
+  margin: 0;
+  color: var(--afisha-paper);
+  font: 400 clamp(46px, 7.7vw, 132px)/.93 'Russo One', sans-serif;
+  letter-spacing: -.042em;
+  text-transform: uppercase;
+}
+
+.redesign .dec-cover h1 span {
   display: block;
-  width: 100%;
-  height: auto;
-  box-shadow: 0 10px 24px rgba(42, 43, 45, 0.18);
+  margin-top: 16px;
+  color: var(--afisha-orange);
+  font-size: .43em;
+  line-height: 1.08;
+  letter-spacing: .005em;
 }
 
-.december-events .dec-poster span {
-  font-size: 16px;
-  text-decoration: underline;
-  text-underline-offset: 0.16em;
-}
-
-.december-events .dec-nav {
+.dec-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px 18px;
-  margin: 12px 0 20px;
-  padding: 8px 0;
-  border-block: 1px solid var(--dec-rule);
+  gap: 12px;
+  margin-top: 38px;
 }
 
-.december-events .dec-nav a {
+.dec-cover a.dec-action {
   display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  color: var(--dec-graphite);
-  font-size: 16px;
-  font-weight: 600;
-  text-decoration: underline;
-  text-underline-offset: 0.18em;
-}
-
-.december-events a.dec-book {
-  display: inline-flex;
+  min-height: 48px;
   align-items: center;
   justify-content: center;
-  min-height: 48px;
-  max-width: 100%;
-  padding: 10px 18px;
-  border: 1px solid var(--dec-graphite);
-  background: var(--dec-graphite);
-  color: var(--dec-cream);
-  font: inherit;
+  gap: 16px;
+  padding: 10px 15px;
+  border: 1px solid #eae3d36b;
+  border-radius: 4px;
+  color: var(--afisha-paper);
+  font-size: 14px;
   font-weight: 600;
-  text-align: center;
   text-decoration: none;
 }
 
-.december-events a.dec-book:hover {
-  border-color: var(--dec-graphite);
-  background: var(--dec-cream);
-  color: var(--dec-graphite);
+.dec-cover a.dec-action-primary {
+  border-color: var(--afisha-paper);
+  background: var(--afisha-paper);
+  color: var(--afisha-ink);
 }
 
-.december-events .dec-plan,
-.december-events .dec-specials {
+.dec-cover a.dec-action:hover {
+  border-color: var(--afisha-orange);
+  background: var(--afisha-orange);
+  color: var(--afisha-ink);
+}
+
+.december-events a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+.dec-cover a.dec-poster {
+  position: relative;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px clamp(24px, 4vw, 52px);
-  margin-top: clamp(30px, 5vw, 64px);
+  justify-self: center;
+  width: min(100%, 320px);
+  gap: 12px;
+  color: var(--afisha-paper);
+  text-decoration: none;
 }
 
-.december-events .dec-block[id],
-.december-events .dec-special[id] {
-  scroll-margin-top: 96px;
+.dec-poster img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid #eae3d36b;
+  box-shadow: 0 18px 30px #12121370;
 }
 
-.december-events .dec-block,
-.december-events .dec-special {
+.dec-poster span {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 36px;
+  border-bottom: 1px solid #eae3d36b;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.dec-poster b {
+  color: var(--afisha-orange);
+  font-size: 20px;
+  font-weight: 400;
+}
+
+.dec-poster:hover span {
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+.dec-program {
+  margin: clamp(12px, 2.15vw, 32px) clamp(12px, 2.5vw, 40px) 0;
+  padding: clamp(22px, 3.5vw, 56px) clamp(20px, 4vw, 70px) clamp(34px, 5.5vw, 88px);
+  border-radius: 7px;
+  background: var(--afisha-paper);
+  scroll-margin-top: 32px;
+}
+
+.dec-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 clamp(16px, 3vw, 42px);
+  padding: 4px 0;
+  border-block: 1px solid var(--afisha-line);
+}
+
+.dec-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--afisha-ink);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.dec-nav a:hover,
+.dec-footer a:hover,
+.dec-corporate-booking a:hover {
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+.dec-specials,
+.dec-plan {
+  display: grid;
+  gap: 22px;
+  margin-top: clamp(30px, 4vw, 52px);
+}
+
+.dec-specials {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.dec-special {
   min-width: 0;
-  padding-top: 16px;
-  border-top: 2px solid var(--dec-rule);
+  padding: clamp(20px, 2.65vw, 42px);
+  border: 1px solid var(--afisha-line);
+  border-top: 4px solid var(--afisha-orange);
+  border-radius: 0 0 5px 5px;
 }
 
-.december-events .dec-plan .dec-block h2,
-.december-events .dec-specials .dec-special h2 {
+.dec-special.dec-new-year {
+  position: relative;
+  border-color: var(--afisha-ink);
+  border-top-color: var(--afisha-orange);
+  background: var(--afisha-ink);
+  color: var(--afisha-paper);
+}
+
+.dec-new-year::before,
+.dec-new-year::after {
+  position: absolute;
+  clip-path: polygon(50% 0, 60% 39%, 100% 50%, 60% 61%, 50% 100%, 40% 61%, 0 50%, 40% 39%);
+  pointer-events: none;
+  content: '';
+}
+
+.dec-new-year::before {
+  top: 24px;
+  right: 28px;
+  width: 25px;
+  height: 25px;
+  background: var(--afisha-orange);
+}
+
+.dec-new-year::after {
+  top: 47px;
+  right: 17px;
+  width: 13px;
+  height: 13px;
+  background: var(--afisha-paper);
+}
+
+.dec-special .dec-date {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  margin-bottom: 22px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.dec-special .dec-date strong {
+  font: 400 clamp(46px, 5.5vw, 83px)/.9 'Russo One', sans-serif;
+  letter-spacing: -.055em;
+}
+
+.dec-new-year .dec-date strong {
+  color: var(--afisha-orange);
+}
+
+.redesign .dec-special h2,
+.redesign .dec-block h2 {
   margin: 0;
-  font-size: clamp(25px, 2.7vw, 36px);
-  line-height: 1.12;
-  overflow-wrap: anywhere;
+  color: inherit;
+  font: 400 clamp(22px, 2.4vw, 34px)/1.06 'Russo One', sans-serif;
+  letter-spacing: -.01em;
+  text-transform: uppercase;
 }
 
-.december-events .dec-note,
-.december-events .dec-special p {
-  margin: 8px 0 0;
-  font-size: 16px;
-  line-height: 1.55;
+.dec-special p,
+.dec-block p {
+  margin: 12px 0 0;
+  color: inherit;
+  font-size: 14px;
 }
 
-.december-events .dec-list {
-  margin: 14px 0 0;
+.dec-plan {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(36px, 5vw, 76px);
+  margin-top: clamp(42px, 7vw, 98px);
+}
+
+.dec-block,
+.dec-special {
+  scroll-margin-top: 32px;
+}
+
+.dec-block h2 {
+  padding-top: 18px;
+  border-top: 2px solid var(--afisha-ink);
+}
+
+.dec-list {
+  margin: 18px 0 0;
   padding: 0;
   list-style: none;
 }
 
-.december-events .dec-list li {
+.dec-list li {
   display: grid;
-  grid-template-columns: minmax(0, 7.5rem) minmax(0, 1fr);
-  gap: clamp(10px, 2vw, 22px);
-  margin: 0;
+  grid-template-columns: minmax(0, 6.5rem) minmax(0, 1fr);
+  gap: 14px;
   padding: 11px 0;
-  border-top: 1px solid var(--dec-rule);
-  font-size: 16px;
+  border-top: 1px solid var(--afisha-line);
+  font-size: 14px;
 }
 
-.december-events .dec-list li > div {
-  min-width: 0;
-  overflow-wrap: anywhere;
+.dec-list li > time {
+  font: 400 14px/1.55 'Russo One', sans-serif;
 }
 
-.december-events .dec-list li > div > span {
+.dec-list li > div > span {
   display: block;
 }
 
-.december-events .dec-date,
-.december-events .dec-list li > time {
-  color: var(--dec-graphite);
-  font-family: ConcertRusso, sans-serif;
-  font-size: 16px;
-  line-height: 1.4;
+.dec-corporate-booking a {
+  font-weight: 600;
+  white-space: nowrap;
 }
 
-.december-events .dec-special .dec-date {
-  display: block;
-  margin-bottom: 8px;
+.dec-footer {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
+  margin-top: 44px;
+  padding-top: 18px;
+  border-top: 1px solid var(--afisha-line);
+  font-size: 14px;
 }
 
-.december-events .dec-special.dec-new-year {
-  grid-column: 1 / -1;
-  border-top-color: var(--dec-orange);
+.dec-footer p {
+  margin: 0;
+  color: inherit;
 }
 
-@media (max-width: 760px) {
-  .december-events .dec-hero,
-  .december-events .dec-plan,
-  .december-events .dec-specials {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .december-events .dec-poster {
-    justify-self: start;
-  }
-
-  .december-events .dec-hero {
-    align-items: start;
-  }
-
-  .december-events .dec-list li {
-    grid-template-columns: minmax(0, 6.7rem) minmax(0, 1fr);
-  }
+.dec-footer a {
+  color: inherit;
+  font: 400 24px/1.2 'Russo One', sans-serif;
 }
 
 @media (min-width: 1181px) {
-  .afisha-page .header > nav {
+  .redesign.afisha-page .header > nav {
     flex-wrap: wrap;
-    row-gap: 8px;
+    gap: 8px 10px;
+  }
+}
+
+@media (max-width: 850px) {
+  .dec-cover {
+    gap: 30px;
+    padding: 42px 32px;
+  }
+
+  .dec-cover::after {
+    left: 32px;
+  }
+
+  .dec-specials {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dec-new-year {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 620px) {
+  .dec-cover {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 30px;
+    padding: 38px 23px 26px;
+  }
+
+  .dec-cover::before {
+    right: -24%;
+    bottom: 34%;
+    width: 86vw;
+    opacity: .13;
+  }
+
+  .dec-cover::after {
+    left: 23px;
+    width: 56px;
+  }
+
+  .dec-ornaments {
+    top: -7px;
+    right: 12px;
+    width: clamp(84px, 25vw, 120px);
+  }
+
+  .redesign .dec-cover h1 {
+    font-size: clamp(39px, 13.2vw, 76px);
+  }
+
+  .redesign .dec-cover h1 span {
+    margin-top: 12px;
+    font-size: .49em;
+  }
+
+  .dec-actions {
+    margin-top: 25px;
+  }
+
+  .dec-cover a.dec-action {
+    gap: 8px;
+    padding-inline: 11px;
+    font-size: 12px;
+  }
+
+  .dec-cover a.dec-poster {
+    justify-self: start;
+    width: min(100%, 320px);
+  }
+
+  .dec-specials,
+  .dec-plan {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
