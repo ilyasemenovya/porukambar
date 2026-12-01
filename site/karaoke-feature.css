@@ -1,0 +1,75 @@
+.redesign .karaoke-feature {
+  background: #eae3d3;
+  color: #2a2b2d;
+  scroll-margin-top: 24px;
+}
+
+.karaoke-feature-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  align-items: center;
+  gap: clamp(24px, 6vw, 88px);
+}
+
+.redesign .karaoke-feature h2 {
+  margin: 0;
+  color: inherit;
+  font-size: clamp(2.5rem, 5.7vw, 5rem);
+  line-height: 1.06;
+}
+
+.karaoke-feature-hours {
+  margin: 24px 0;
+  padding-left: 16px;
+  border-left: 4px solid #ef5523;
+}
+
+.karaoke-feature-hours dt {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.karaoke-feature-hours dd {
+  margin: 6px 0 0;
+  font-family: var(--display);
+  font-size: clamp(1.5rem, 3vw, 2.4rem);
+  line-height: 1.15;
+}
+
+.karaoke-feature-description {
+  max-width: 39ch;
+  margin: 0;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+}
+
+.redesign .karaoke-feature-booking.button {
+  margin-top: 26px;
+  background: #2a2b2d;
+  border-color: #2a2b2d;
+  color: #eae3d3;
+}
+
+.redesign .karaoke-feature-booking.button:hover {
+  background: #ef5523;
+  border-color: #ef5523;
+  color: #2a2b2d;
+}
+
+.karaoke-feature-illustration {
+  display: block;
+  width: min(100%, 500px);
+  height: auto;
+  justify-self: center;
+}
+
+@media (max-width: 760px) {
+  .karaoke-feature-inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .karaoke-feature-illustration {
+    width: min(72%, 300px);
+  }
+}
