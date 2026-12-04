@@ -116,6 +116,7 @@ h1,h2,h3,.redesign h1,.redesign h2,.redesign h3{font-family:'Russo One',sans-ser
 .hall-title .eyebrow{margin:0 0 12px;font-size:10px;letter-spacing:.1em}
 .redesign .hall-title h3{font-family:'Russo One',sans-serif;font-weight:400;font-size:clamp(23px,2.7vw,36px);line-height:1.15;color:#eae3d3;margin:0}
 .hall-description>p{font-size:15px;line-height:1.75;margin:0 0 22px;max-width:470px}
+.hall-room-photo{display:block;width:100%;height:auto;margin:0 0 18px}
 .redesign .halls-section .text-link{color:#eae3d3;display:inline-flex;gap:16px;align-items:center;font-size:13px;text-decoration:none;border-bottom:1px solid #ef5523;padding-bottom:7px}
 .redesign .halls-section .text-link:hover{color:#ef5523}
 .halls-section a:focus-visible{outline:2px solid #ef5523;outline-offset:6px}
