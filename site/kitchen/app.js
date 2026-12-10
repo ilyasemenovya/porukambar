@@ -7,6 +7,21 @@
   const money = value => value.toLocaleString('ru-RU') + ' ₽';
   const esc = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const normalized = value => value.toLocaleLowerCase('ru').replace(/ё/g, 'е');
+  const sections = groups.flatMap(group => group.sections);
+  const sectionVariants = title => sections.filter(section => section.title === title)
+    .flatMap(section => section.items.flatMap(item => item.variants));
+  const burgerIds = new Set(sectionVariants('БУРГЕРЫ И СЭНДВИЧИ')
+    .map(variant => variant.id).filter(id => id.split('-').includes('burger')));
+  const friesId = 'kitchen-kartofel-fri';
+  const sides = sectionVariants('ГАРНИРЫ').map(variant => variant.id)
+    .sort((a, b) => Number(b === friesId) - Number(a === friesId));
+  const addonSteps = [
+    {kind:'side', title:'Добавить гарнир?', skip:'Без гарнира', ids:sides},
+    {kind:'sauce', title:'Добавить соус?', skip:'Без соуса', ids:sectionVariants('СОУСЫ').map(variant => variant.id)}
+  ];
+  const addonsDialog = $('#burger-addons'), addonsTitle = $('#burger-addons-title');
+  const addonOptions = $('#burger-addons-options'), addonsSkip = $('#burger-addons-skip');
+  let addonStep = -1, addonOpener;
   categories.innerHTML = groups.map((group, index) => `<button type="button" data-category="${index}" aria-controls="category-${index}" aria-pressed="false">${esc(group.title)}</button>`).join('');
   function setActive(index) {
     if (active === index) return;
@@ -79,6 +94,67 @@
     }).join('') || '<p>Список пока пуст. Добавьте блюда и напитки из меню.</p>';
     update();
   }
+  function addDish(id) {
+    const before = shared.read()[id] || 0;
+    cart = shared.change(id, 1);
+    update();
+    if ((cart[id] || 0) <= before) return false;
+    $('#status').textContent = 'Добавлено: ' + byId.get(id).name + '. В списке ' + totals().count;
+    return true;
+  }
+  function nextAddonStep() {
+    const saved = shared.read();
+    while (++addonStep < addonSteps.length) {
+      const {kind, title, skip, ids} = addonSteps[addonStep];
+      const available = ids.filter(id => (saved[id] || 0) < 99);
+      if (!available.length) continue;
+
+      addonsTitle.textContent = title;
+      addonsSkip.textContent = skip;
+      addonOptions.dataset.kind = kind;
+      addonOptions.innerHTML = available.map(id => {
+        const {name, photo, price, volume} = byId.get(id);
+        const thumbnail = kind === 'side' && photo ? `<img src="${esc(photo)}" alt="" width="72" height="48">` : '';
+        return `<button class="burger-addon" type="button" data-addon="${esc(id)}" aria-label="Добавить ${esc(name)}, ${esc(volume)}, ${price} рублей">
+          ${thumbnail}<span class="burger-addon-info"><strong>${esc(name)}</strong><small>${esc(volume)}</small></span>
+          <strong class="burger-addon-price">${money(price)}</strong>
+        </button>`;
+      }).join('');
+      if (!addonsDialog.open) addonsDialog.showModal();
+      addonsDialog.scrollTop = 0;
+      addonsTitle.focus();
+      return;
+    }
+    if (addonsDialog.open) addonsDialog.close();
+  }
+  function offerBurgerAddons(id, opener) {
+    if (!addonsDialog || addonsDialog.open || !burgerIds.has(id)) return;
+    addonOpener = opener;
+    addonStep = -1;
+    $('#burger-addons-context').textContent = 'В корзине: ' + byId.get(id).name;
+    nextAddonStep();
+  }
+  addonOptions?.addEventListener('click', event => {
+    const button = event.target.closest('[data-addon]');
+    if (!button) return;
+    if (addDish(button.dataset.addon)) {
+      nextAddonStep();
+    } else {
+      button.disabled = true;
+      addonsSkip.focus();
+    }
+  });
+  addonsSkip?.addEventListener('click', nextAddonStep);
+  $('#close-burger-addons')?.addEventListener('click', () => addonsDialog.close());
+  addonsDialog?.addEventListener('click', event => {
+    if (event.target !== addonsDialog) return;
+    const rect = addonsDialog.getBoundingClientRect();
+    if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) addonsDialog.close();
+  });
+  addonsDialog?.addEventListener('close', () => {
+    if (addonOpener?.isConnected && !addonOpener.disabled) addonOpener.focus({preventScroll:true});
+  });
+  document.addEventListener('porukam-dish-added', event => offerBurgerAddons(event.detail.id, event.target));
   $('#categories').addEventListener('click', event => {
     const button = event.target.closest('[data-category]'); if (!button) return;
     const index = Number(button.dataset.category);
@@ -110,9 +186,8 @@
   });
   $('#menu').addEventListener('click', event => {
     const button = event.target.closest('[data-add]'); if (!button) return;
-    const id = button.dataset.add; if (!byId.has(id)) return;
-    cart = shared.change(id, 1); update();
-    $('#status').textContent = 'Добавлено: ' + byId.get(id).name + '. В списке ' + totals().count;
+    const id = button.dataset.add;
+    if (byId.has(id) && addDish(id)) offerBurgerAddons(id, button);
   });
   $('#cart-items').addEventListener('click', event => {
     const button = event.target.closest('[data-change]'); if (!button) return;

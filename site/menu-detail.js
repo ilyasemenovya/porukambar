@@ -41,8 +41,14 @@
   dialog.addEventListener('click', event => {
     const thumb = event.target.closest('[data-photo-index]');
     if (thumb) { photoIndex = Number(thumb.dataset.photoIndex); refresh(); dialog.querySelector(`[data-photo-index="${photoIndex}"]`).focus({preventScroll:true}); }
-    if (event.target.closest('#detail-add')) {
-      shared.change(selected, 1); window.dispatchEvent(new Event('porukam-cart-changed')); refresh();
+    const addButton = event.target.closest('#detail-add');
+    if (addButton) {
+      const before = shared.read()[selected] || 0;
+      const cart = shared.change(selected, 1);
+      window.dispatchEvent(new Event('porukam-cart-changed')); refresh();
+      if (cart[selected] > before) addButton.dispatchEvent(new CustomEvent('porukam-dish-added', {
+        bubbles:true, detail:{id:selected}
+      }));
     }
     if (event.target === dialog) { const r = dialog.getBoundingClientRect(); if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) dialog.close(); }
   });
