@@ -86,10 +86,6 @@
   border-top: 1px solid currentColor;
 }
 
-.lunch-loyalty {
-  margin-block: 1.15rem 0;
-}
-
 .lunch-category {
   margin-top: clamp(1.6rem, 5vw, 2.8rem);
 }
