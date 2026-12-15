@@ -1,0 +1,61 @@
+dialog.ny27-promo {
+  position: fixed;
+  inset: 0;
+  box-sizing: border-box;
+  width: min(25rem, calc(100vw - 2rem), max(12rem, calc((100dvh - 6.5rem) * .8)));
+  max-width: calc(100vw - 2rem);
+  max-height: calc(100dvh - 2rem);
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  overflow: auto;
+  background: #e8e1d1;
+  color: #28282a;
+  box-shadow: 0 .7rem 3rem #0008;
+  overscroll-behavior: contain;
+  font-family: Montserrat, sans-serif;
+}
+
+dialog.ny27-promo::backdrop { background: #1c1817cf; }
+html:has(dialog.ny27-promo[open]) { overflow: hidden; }
+
+.ny27-promo img { display: block; width: 100%; height: auto; }
+
+.ny27-promo .ny27-close {
+  position: absolute;
+  top: .55rem;
+  right: .55rem;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid #28282a;
+  border-radius: 50%;
+  background: #e8e1d1;
+  color: #28282a;
+  font: 400 1.8rem/1 Montserrat, sans-serif;
+  cursor: pointer;
+}
+
+.ny27-promo .ny27-promo-actions { padding: .6rem; }
+
+.ny27-promo .ny27-promo-actions a {
+  display: grid;
+  place-items: center;
+  min-height: 46px;
+  padding: .45rem .6rem;
+  background: #28282a;
+  color: #e8e1d1;
+  font-size: 1rem;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+}
+
+.ny27-promo .ny27-promo-actions a:hover { background: #9c2a15; }
+.ny27-promo .ny27-close:hover { background: #28282a; color: #e8e1d1; }
+.ny27-promo :is(button, a):focus-visible { outline: 2px solid #28282a; outline-offset: 3px; }
+.ny27-promo .ny27-close:focus-visible { outline-color: #e8e1d1; }

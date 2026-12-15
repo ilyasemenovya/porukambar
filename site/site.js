@@ -90,3 +90,7 @@ photoDialog?.addEventListener('click', event => {
  const bounds = photoDialog.getBoundingClientRect();
  if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) photoDialog.close();
 });
+
+if (!/^\/(?:privacy|consent|new-year|menu-pdf-preview)(?:[/.]|$)/.test(location.pathname)) {
+ import('/new-year-2027/promo.js').catch(() => {});
+}

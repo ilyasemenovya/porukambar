@@ -488,3 +488,23 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+.dec-new-year a.dec-night-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 12px;
+  padding: 8px 14px;
+  border: 1px solid var(--afisha-paper);
+  background: var(--afisha-paper);
+  color: var(--afisha-ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.dec-new-year a.dec-night-link:hover {
+  border-color: var(--afisha-orange);
+  background: var(--afisha-orange);
+}
+
+.dec-new-year a.dec-night-link:focus-visible { outline-color: var(--afisha-paper); }
