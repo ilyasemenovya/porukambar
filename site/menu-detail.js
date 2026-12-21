@@ -19,15 +19,27 @@
     thumbs.innerHTML = photos.length > 1 ? photos.map((src, i) => `<button type="button" data-photo-index="${i}" aria-label="Фото ${i + 1}" aria-pressed="${i === photoIndex}"><img src="${esc(src)}" alt="" width="90" height="60"></button>`).join('') : '';
     const image = dialog.querySelector('.detail-photo');
     image.hidden = !photo; if (photo) image.src = photo; else image.removeAttribute('src');
-    dialog.querySelector('#detail-price').textContent = money(variant.price);
     const count = shared.read()[selected] || 0;
+    const item = shared.byId.get(selected), total = shared.amount(item, count);
+    const next = shared.amount(item, count + 1) - total;
+    dialog.querySelector('#detail-price').textContent = money(next);
     dialog.querySelector('#detail-add').disabled = count >= 99;
-    dialog.querySelector('#detail-status').textContent = count ? `В корзине: ${count} шт.` : '';
+    const bundle = dialog.querySelector('[data-bundle]');
+    if (bundle) {
+      bundle.disabled = count + item.freeEvery > 99;
+      dialog.querySelector('#detail-add').firstChild.textContent = next ? 'Добавить 1 × ' + item.volume + ' · ' : 'Третий бокал · ';
+    }
+    const summary = item.freeEvery ? ' · ' + money(total) : '';
+    dialog.querySelector('#detail-status').textContent = count ? `В корзине: ${count} шт.${summary}` : '';
   }
   function open(id, trigger) {
     current = items.get(id); if (!current) return;
     selected = id; opener = trigger; photoIndex = 0;
     dialog.querySelector('#detail-content').innerHTML = `<img class="detail-photo" alt="${esc(current.name)}"><div class="detail-thumbs" aria-label="Фотографии блюда"></div><h2 id="detail-title">${esc(current.name)}</h2>${current.description ? `<p class="detail-description">${esc(current.description)}</p>` : ''}${current.variants.length > 1 ? `<label class="detail-portion">Выберите вариант<select id="detail-variant">${current.variants.map(v => `<option value="${esc(v.id)}" ${v.id === selected ? 'selected' : ''}>${esc(v.volume)} · ${money(v.price)}</option>`).join('')}</select></label>` : `<p>${esc(current.variants[0].volume)}</p>`}<div class="detail-actions"><button id="detail-add" type="button" class="primary">Добавить · <span id="detail-price"></span></button><p id="detail-status" role="status" aria-live="polite"></p></div>`;
+    const item = shared.byId.get(id);
+    if (item.freeEvery) {
+      dialog.querySelector('.detail-actions').insertAdjacentHTML('beforebegin', shared.bundleButton(item, esc));
+    }
     refresh(); dialog.showModal(); dialog.scrollTop = 0; dialog.querySelector('.detail-close').focus({preventScroll:true});
   }
   document.addEventListener('click', event => {
@@ -41,10 +53,11 @@
   dialog.addEventListener('click', event => {
     const thumb = event.target.closest('[data-photo-index]');
     if (thumb) { photoIndex = Number(thumb.dataset.photoIndex); refresh(); dialog.querySelector(`[data-photo-index="${photoIndex}"]`).focus({preventScroll:true}); }
-    const addButton = event.target.closest('#detail-add');
+    const addButton = event.target.closest('#detail-add,[data-bundle]');
     if (addButton) {
       const before = shared.read()[selected] || 0;
-      const cart = shared.change(selected, 1);
+      const step = addButton.dataset.bundle ? shared.byId.get(selected).freeEvery : 1;
+      const cart = shared.change(selected, step);
       window.dispatchEvent(new Event('porukam-cart-changed')); refresh();
       if (cart[selected] > before) addButton.dispatchEvent(new CustomEvent('porukam-dish-added', {
         bubbles:true, detail:{id:selected}

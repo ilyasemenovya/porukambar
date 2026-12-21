@@ -79,18 +79,15 @@
     menuGroups = Array.from($('#menu').querySelectorAll('[data-menu-category]'));
     syncActive();
   }
-  function totals() {
-    return Object.entries(cart).reduce((total, [id, count]) => ({count:total.count + count, sum:total.sum + count * byId.get(id).price}), {count:0, sum:0});
-  }
   function update() {
-    const total = totals();
+    const total = shared.totals(cart);
     $('#basket-count').textContent = total.count; $('#basket-total').textContent = money(total.sum); $('#total').textContent = money(total.sum);
     $('#show-waiter').disabled = !total.count; $('#clear-cart').hidden = !total.count;
   }
   function renderCart() {
     $('#cart-items').innerHTML = Object.entries(cart).map(([id, count]) => {
       const item = byId.get(id);
-      return `<article class="cart-row"><div><h3>${esc(item.name)}</h3><p>${esc(item.source)} · ${esc(item.volume)} · ${money(item.price)} за порцию</p></div><div class="quantity"><button type="button" data-change="${esc(id)}" data-step="-1" aria-label="Убрать одну порцию ${esc(item.name)}">−</button><span>${count} шт.</span><button type="button" data-change="${esc(id)}" data-step="1" aria-label="Добавить одну порцию ${esc(item.name)}" ${count >= 99 ? 'disabled' : ''}>+</button></div><div class="line-total">${money(item.price * count)}</div></article>`;
+      return `<article class="cart-row"><div><h3>${esc(item.name)}</h3><p>${esc(item.source)} · ${esc(item.volume)} · ${money(item.price)} за порцию</p></div><div class="quantity"><button type="button" data-change="${esc(id)}" data-step="-1" aria-label="Убрать одну порцию ${esc(item.name)}">−</button><span>${count} шт.</span><button type="button" data-change="${esc(id)}" data-step="1" aria-label="Добавить одну порцию ${esc(item.name)}" ${count >= 99 ? 'disabled' : ''}>+</button></div><div class="line-total">${shared.linePrice(item, count)}</div></article>`;
     }).join('') || '<p>Список пока пуст. Добавьте блюда и напитки из меню.</p>';
     update();
   }
@@ -99,7 +96,7 @@
     cart = shared.change(id, 1);
     update();
     if ((cart[id] || 0) <= before) return false;
-    $('#status').textContent = 'Добавлено: ' + byId.get(id).name + '. В списке ' + totals().count;
+    $('#status').textContent = 'Добавлено: ' + byId.get(id).name + '. В списке ' + shared.totals(cart).count;
     return true;
   }
   function nextAddonStep() {

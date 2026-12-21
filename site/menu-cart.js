@@ -32,12 +32,38 @@
       for (const oldKey of legacy) localStorage.removeItem(oldKey);
     }
   } catch {}
+  // Store individual servings so that a set and three separate taps cost the same.
+  const money = n => n.toLocaleString('ru-RU') + ' ₽';
+  function amount(item, count) {
+    const free = item.freeEvery ? Math.floor(count / item.freeEvery) : 0;
+    return (count - free) * item.price;
+  }
+  function totals(cart) {
+    let count = 0, sum = 0;
+    for (const [id, n] of Object.entries(cart)) {
+      count += n;
+      sum += amount(byId.get(id), n);
+    }
+    return {count, sum};
+  }
+  function linePrice(item, count) {
+    const regular = item.price * count, total = amount(item, count);
+    if (total === regular) return money(total);
+    return `<span class="set-price"><s>${money(regular)}</s> <strong>${money(total)}</strong><small>${item.freeEvery - 1}+1 · Экономия ${money(regular - total)}</small></span>`;
+  }
+  function bundleButton(item, esc) {
+    if (!item.freeEvery) return '';
+    const n = item.freeEvery, size = n + ' × ' + item.volume;
+    return `<button type="button" class="variant bundle" data-bundle="${esc(item.id)}" aria-label="Добавить ${esc(item.name)}, ${esc(size)} за ${money(amount(item,n))} вместо ${money(item.price*n)}"><span>${esc(size)}</span>${linePrice(item,n)}<span class="plus" aria-hidden="true">+</span></button>`;
+  }
   window.PorukamCart = {
-    byId, read,
+    byId, read, totals, amount, linePrice, bundleButton,
     change(id, step) {
       const cart = read();
-      if (!byId.has(id) || ![1, -1].includes(step)) return cart;
-      const n = Math.max(0, Math.min(99, (cart[id] || 0) + step));
+      const item = byId.get(id);
+      if (!item || !(step === 1 || step === -1 || (item.freeEvery && step === item.freeEvery))) return cart;
+      const n = Math.max(0, (cart[id] || 0) + step);
+      if (n > 99) return cart;
       if (n) cart[id] = n; else delete cart[id];
       return save(cart);
     },

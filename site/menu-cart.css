@@ -5,3 +5,12 @@
 html { touch-action: manipulation; }
 
 .detail-thumbs{display:flex;gap:10px;margin:12px 0 20px}.detail-thumbs[hidden]{display:none}.detail-thumbs button{padding:3px;border:2px solid transparent;border-radius:6px;background:#242321;cursor:pointer}.detail-thumbs button[aria-pressed="true"]{border-color:#f05223}.detail-thumbs img{display:block;width:90px;height:60px;object-fit:cover;border-radius:2px}.detail-thumbs button:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+
+/* Per-serving price and quantity discounts in both menus. */
+.set-price{display:inline-block;line-height:1.45}
+.set-price s{font-size:.92em;color:#625e54;font-weight:400;margin-right:.35em}
+.set-price small{display:block;font-weight:400;font-size:13px}
+.variant.bundle{gap:12px;max-width:100%;padding-block:7px}
+.variant.bundle .set-price{white-space:nowrap}
+.variant:disabled{opacity:.55;cursor:default}
+@media(max-width:375px){.variant.bundle{gap:8px;padding-inline:8px;font-size:13px}.variant.bundle small{font-size:12px}}
