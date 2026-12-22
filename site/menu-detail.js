@@ -24,10 +24,20 @@
     const next = shared.amount(item, count + 1) - total;
     dialog.querySelector('#detail-price').textContent = money(next);
     dialog.querySelector('#detail-add').disabled = count >= 99;
-    const bundle = dialog.querySelector('[data-bundle]');
-    if (bundle) {
+    let bundle = dialog.querySelector('[data-bundle]');
+    if (bundle && bundle.dataset.bundle !== selected) {
+      bundle.remove();
+      bundle = null;
+    }
+    if (item.freeEvery) {
+      if (!bundle) {
+        dialog.querySelector('.detail-actions').insertAdjacentHTML('beforebegin', shared.bundleButton(item, esc));
+        bundle = dialog.querySelector('[data-bundle]');
+      }
       bundle.disabled = count + item.freeEvery > 99;
       dialog.querySelector('#detail-add').firstChild.textContent = next ? 'Добавить 1 × ' + item.volume + ' · ' : 'Третий бокал · ';
+    } else {
+      dialog.querySelector('#detail-add').firstChild.textContent = 'Добавить · ';
     }
     const summary = item.freeEvery ? ' · ' + money(total) : '';
     dialog.querySelector('#detail-status').textContent = count ? `В корзине: ${count} шт.${summary}` : '';
@@ -36,10 +46,6 @@
     current = items.get(id); if (!current) return;
     selected = id; opener = trigger; photoIndex = 0;
     dialog.querySelector('#detail-content').innerHTML = `<img class="detail-photo" alt="${esc(current.name)}"><div class="detail-thumbs" aria-label="Фотографии блюда"></div><h2 id="detail-title">${esc(current.name)}</h2>${current.description ? `<p class="detail-description">${esc(current.description)}</p>` : ''}${current.variants.length > 1 ? `<label class="detail-portion">Выберите вариант<select id="detail-variant">${current.variants.map(v => `<option value="${esc(v.id)}" ${v.id === selected ? 'selected' : ''}>${esc(v.volume)} · ${money(v.price)}</option>`).join('')}</select></label>` : `<p>${esc(current.variants[0].volume)}</p>`}<div class="detail-actions"><button id="detail-add" type="button" class="primary">Добавить · <span id="detail-price"></span></button><p id="detail-status" role="status" aria-live="polite"></p></div>`;
-    const item = shared.byId.get(id);
-    if (item.freeEvery) {
-      dialog.querySelector('.detail-actions').insertAdjacentHTML('beforebegin', shared.bundleButton(item, esc));
-    }
     refresh(); dialog.showModal(); dialog.scrollTop = 0; dialog.querySelector('.detail-close').focus({preventScroll:true});
   }
   document.addEventListener('click', event => {
